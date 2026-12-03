@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0b1220;
+  --foreground: #f8f6f1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(165, 28, 48, 0.35);
+  color: #fff;
+}
+
+@layer components {
+  .portfolio-shell {
+    background:
+      radial-gradient(ellipse 90% 60% at 10% -10%, rgba(165, 28, 48, 0.28), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 100% 0%, rgba(61, 122, 98, 0.18), transparent 50%),
+      radial-gradient(ellipse 50% 40% at 70% 100%, rgba(42, 55, 87, 0.55), transparent 60%),
+      linear-gradient(165deg, #0b1220 0%, #121a2b 45%, #0e1624 100%);
+    background-attachment: fixed;
+  }
+
+  .grain::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .project-frame {
+    @apply relative overflow-hidden rounded-2xl border border-white/10 bg-ink-900/70 shadow-lift backdrop-blur-sm;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition;
+  }
+
+  .btn-primary {
+    @apply btn bg-crimson text-white hover:bg-crimson-soft active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/15 bg-white/5 text-paper-50 hover:bg-white/10 active:scale-[0.98];
+  }
+}
+
+@keyframes coin-drop {
+  0% {
+    transform: translateY(-16px) rotate(-18deg);
+    opacity: 0.2;
+  }
+  22% {
+    transform: translateY(0) rotate(8deg);
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-16px) rotate(-18deg);
+    opacity: 0.2;
+  }
+}
+
+.animate-coin-drop {
+  animation: coin-drop 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
