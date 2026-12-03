@@ -25,3 +25,5 @@ Pushes to `main` deploy a static export via GitHub Actions (`GITHUB_PAGES_BASE=/
 ## Author
 
 Clinton Adorsoo · [github.com/adclintoncodes](https://github.com/adclintoncodes)
+
+> **GitHub Pages:** Source must be **GitHub Actions** (Settings → Pages). The deploy workflow publishes on every push to `main`.
