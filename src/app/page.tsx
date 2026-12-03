@@ -32,9 +32,9 @@ export default function HomePage() {
             Clinton Adorsoo
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-paper-200/80 sm:text-lg">
-            Harvard College student building AI systems, practical tools, and
-            research workflows. Four projects below: open a live frontend, jump
-            to my GitHub, or read the source.
+            I am Clinton, a current student at Harvard University interested in building AI systems, practical tools, and
+            research workflows. View my work below: open a live frontend then jump
+            to my GitHub, or read the source Code.
           </p>
           <a
             href="#projects"
@@ -59,7 +59,7 @@ export default function HomePage() {
 
         <footer className="mt-16 border-t border-white/10 pt-8 text-sm text-paper-200/55">
           <p>
-            Built by Clinton Adorsoo ·{" "}
+            Portfolio - Clinton Adorsoo ·{" "}
             <a
               href={GITHUB_PROFILE}
               className="text-paper-100 underline-offset-2 hover:underline"
