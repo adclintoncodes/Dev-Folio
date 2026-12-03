@@ -11,6 +11,7 @@ import {
   ShoppingCart,
   X,
 } from "lucide-react";
+import { assetPath } from "@/lib/assetPath";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -203,7 +204,7 @@ export default function CrimsonMartDemo() {
               aria-hidden
             />
             <Image
-              src="/crimson-mart/logo-wordmark.png"
+              src={assetPath("/crimson-mart/logo-wordmark.png")}
               alt="Crimson Mart"
               width={166}
               height={57}
@@ -300,7 +301,7 @@ export default function CrimsonMartDemo() {
         style={{ aspectRatio: "1671 / 339" }}
       >
         <Image
-          src="/crimson-mart/hero-banner.png"
+          src={assetPath("/crimson-mart/hero-banner.png")}
           alt=""
           fill
           priority
@@ -323,7 +324,7 @@ export default function CrimsonMartDemo() {
                 />
               )}
               <Image
-                src={feature.src}
+                src={assetPath(feature.src)}
                 alt=""
                 width={feature.w}
                 height={feature.h}
@@ -418,7 +419,7 @@ export default function CrimsonMartDemo() {
                       </button>
                       <div className="relative h-[148px] sm:h-[142px] xl:h-[150px]">
                         <Image
-                          src={product.image}
+                          src={assetPath(product.image)}
                           alt={product.imageAlt}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
@@ -606,7 +607,7 @@ export default function CrimsonMartDemo() {
                 <div key={product.id} className="flex gap-3">
                   <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl bg-[#faf7f7]">
                     <Image
-                      src={product.image}
+                      src={assetPath(product.image)}
                       alt=""
                       fill
                       sizes="96px"

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Github, Code2, ExternalLink } from "lucide-react";
 import type { Project } from "@/lib/projects";
+import { assetPath } from "@/lib/assetPath";
 
 export function ProjectCard({
   project,
@@ -28,7 +29,7 @@ export function ProjectCard({
         </div>
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink-900">
           <Image
-            src={`/previews/${project.slug}.png`}
+            src={assetPath(`/previews/${project.slug}.png`)}
             alt={`${project.title} preview`}
             fill
             className="object-cover object-top"
