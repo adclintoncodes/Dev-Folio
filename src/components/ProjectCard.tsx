@@ -6,10 +6,6 @@ import { Github, Code2, ExternalLink } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { assetPath } from "@/lib/assetPath";
 
-function isExternalDemo(path: string) {
-  return /^https?:\/\//.test(path);
-}
-
 export function ProjectCard({
   project,
   index,
@@ -17,10 +13,6 @@ export function ProjectCard({
   project: Project;
   index: number;
 }) {
-  const externalDemo = isExternalDemo(project.demoPath);
-  const demoLabel =
-    project.slug === "crimson-mart" ? "Watch demo" : "Open live demo";
-
   return (
     <article
       className="project-frame flex flex-col animate-fade-up"
@@ -55,29 +47,15 @@ export function ProjectCard({
               priority={index < 2}
             />
           )}
-          {externalDemo ? (
-            <a
-              href={project.demoPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute inset-0 z-10 flex items-end justify-end bg-gradient-to-t from-ink-950/70 via-transparent to-transparent p-3 opacity-0 transition hover:opacity-100 focus-visible:opacity-100"
-              aria-label={`${demoLabel} for ${project.title}`}
-            >
-              <span className="btn-ghost gap-1.5 text-xs">
-                {demoLabel} <ExternalLink className="h-3.5 w-3.5" />
-              </span>
-            </a>
-          ) : (
-            <Link
-              href={project.demoPath}
-              className="absolute inset-0 z-10 flex items-end justify-end bg-gradient-to-t from-ink-950/70 via-transparent to-transparent p-3 opacity-0 transition hover:opacity-100 focus-visible:opacity-100"
-              aria-label={`Open full ${project.title} demo`}
-            >
-              <span className="btn-ghost gap-1.5 text-xs">
-                Open live demo <ExternalLink className="h-3.5 w-3.5" />
-              </span>
-            </Link>
-          )}
+          <Link
+            href={project.demoPath}
+            className="absolute inset-0 z-10 flex items-end justify-end bg-gradient-to-t from-ink-950/70 via-transparent to-transparent p-3 opacity-0 transition hover:opacity-100 focus-visible:opacity-100"
+            aria-label={`Open full ${project.title} demo`}
+          >
+            <span className="btn-ghost gap-1.5 text-xs">
+              Open live demo <ExternalLink className="h-3.5 w-3.5" />
+            </span>
+          </Link>
         </div>
       </div>
 

@@ -41,7 +41,7 @@ export const projects: Project[] = [
     tagline:
       "Campus marketplace for Harvard students to buy and sell textbooks, tech, and essentials nearby.",
     stack: ["Python", "Flask", "SQLite", "Bootstrap"],
-    demoPath: "https://www.youtube.com/watch?v=wSZiEE3srA8",
+    demoPath: "/demos/crimson-mart",
     githubUrl: GITHUB_PROFILE,
     sourceUrl: "https://github.com/adclintoncodes/Crimson-Mart",
     accent: "#8B0000",
