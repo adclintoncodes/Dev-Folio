@@ -30,7 +30,7 @@ export function ProjectCard({
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink-900">
           {project.slug === "crimson-mart" ? (
             <iframe
-              title="Crimson Mart homepage preview"
+              title="Crimson Mart catalogue preview"
               src={assetPath("/static-demos/crimson-mart/index.html")}
               className="pointer-events-none absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0 bg-[#FFF1F3]"
               loading="lazy"

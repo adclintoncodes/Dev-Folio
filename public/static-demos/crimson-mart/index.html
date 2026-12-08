@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Crimson Mart: Home</title>
+  <title>Crimson Mart: Catalogue</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -29,8 +29,8 @@
 
       <div class="collapse navbar-collapse" id="cmNav">
         <div class="cm-nav-links navbar-nav mx-auto gap-1 my-2 my-lg-0">
-          <a class="nav-link active" href="#">Home</a>
-          <a class="nav-link" href="#catalogue">Catalogue</a>
+          <a class="nav-link" href="#">Home</a>
+          <a class="nav-link active" href="#">Catalogue</a>
           <a class="nav-link" href="#">Orders</a>
           <a class="nav-link" href="#">Sell</a>
           <a class="nav-link" href="#">Settings</a>
@@ -49,72 +49,51 @@
   </nav>
 
   <main>
-    <!-- Hero (from homepage.html) -->
-    <section class="hero">
-      <img class="hero-skyline"
-           src="assets/skyline.jpg"
-           alt="">
-
-      <svg class="hero-wave" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#E11D48" stop-opacity="0.85"/>
-            <stop offset="100%" stop-color="#FB7185" stop-opacity="0.7"/>
-          </linearGradient>
-        </defs>
-        <path fill="url(#waveGrad)"
-              d="M0,220 C240,320 420,80 720,180 C1020,280 1200,100 1440,200 L1440,420 L0,420 Z"/>
-        <path fill="#BE123C" fill-opacity="0.45"
-              d="M0,280 C300,360 500,160 780,240 C1060,320 1240,180 1440,260 L1440,420 L0,420 Z"/>
-      </svg>
-
-      <div class="container hero-content">
-        <div class="row align-items-start gy-4">
-          <div class="col-lg-6">
-            <h1 class="hero-title mb-3">
-              Welcome to<br><span>Crimson Mart</span>
-            </h1>
-          </div>
-          <div class="col-lg-6 text-center text-lg-start">
-            <img class="hero-bag"
-                 src="assets/shopping-bag.png"
-                 alt="Crimson Mart shopping bag">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features bar -->
-    <section class="features-bar">
+    <section class="py-5">
       <div class="container">
-        <div class="features-row">
-          <div class="feature-item"><i class="bi bi-truck"></i> Fast Delivery</div>
-          <div class="feature-divider"></div>
-          <div class="feature-item"><i class="bi bi-shield-check"></i> Secure Payments</div>
-          <div class="feature-divider"></div>
-          <div class="feature-item"><i class="bi bi-people"></i> Peer-to-Peer Sharing</div>
-          <div class="feature-divider"></div>
-          <div class="feature-item"><i class="bi bi-heart"></i> Save Your Favourites</div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Catalogue preview: first four in-stock products -->
-    <section class="py-5" id="catalogue">
-      <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-          <h2 class="cm-heading mb-0">Our Catalogue</h2>
-          <a href="#catalogue" class="btn btn-outline-crimson">
-            View All <i class="bi bi-arrow-right"></i>
-          </a>
+        <div class="mb-4">
+          <h1 class="cm-heading mb-1">Our Catalogue</h1>
+          <p class="cm-sub mb-0">Discover amazing products, all in one place.</p>
         </div>
 
-        <div class="row g-4">
-          <div class="col-12 col-sm-6 col-lg-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+          <div class="d-flex flex-wrap gap-2" id="category-pills">
+            <button type="button" class="cat-pill active" data-category="all" aria-pressed="true">All Items</button>
+            <button type="button" class="cat-pill" data-category="Fashion" aria-pressed="false">Fashion</button>
+            <button type="button" class="cat-pill" data-category="Home &amp; Living" aria-pressed="false">Home &amp; Living</button>
+            <button type="button" class="cat-pill" data-category="Accessories" aria-pressed="false">Accessories</button>
+            <button type="button" class="cat-pill" data-category="Other" aria-pressed="false">Other</button>
+          </div>
+          <form class="search-wrap" role="search" id="catalogue-search-form" style="width: 260px; max-width: 100%;">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" id="catalogue-search"
+                   placeholder="Search products..." aria-label="Search products">
+            <button type="submit" class="search-btn" aria-label="Search">
+              <i class="bi bi-arrow-right-circle-fill"></i>
+            </button>
+          </form>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <div>
+            <label for="catalogue-sort" class="me-2 fw-semibold text-secondary">Sort by:</label>
+            <select class="sort-select" id="catalogue-sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+          <span class="text-secondary small" id="catalogue-count" aria-live="polite"></span>
+        </div>
+
+        <div class="row g-4" id="catalogue-grid">
+          <div class="col-12 col-sm-6 col-lg-3"
+               data-category="Fashion" data-name="Harvard Hoodie"
+               data-price="59.99" data-rating="5" data-order="1">
             <div class="product-card">
-              <button type="button" class="fav-btn" aria-label="Add to favorites">
-                <i class="bi bi-heart"></i>
-              </button>
+              <button type="button" class="fav-btn" aria-label="Add to favorites"><i class="bi bi-heart"></i></button>
               <div class="product-img-wrap">
                 <img class="product-img" src="assets/hoodie.png" alt="Harvard Hoodie">
               </div>
@@ -126,18 +105,16 @@
                   </div>
                   <div class="price">$59.99</div>
                 </div>
-                <button type="button" class="btn btn-crimson add-cart">
-                  <i class="bi bi-cart3 me-1"></i>Add to Cart
-                </button>
+                <button type="button" class="btn btn-crimson add-cart"><i class="bi bi-cart3 me-1"></i>Add to Cart</button>
               </div>
             </div>
           </div>
 
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-12 col-sm-6 col-lg-3"
+               data-category="Home &amp; Living" data-name="Electric Kettle"
+               data-price="34.99" data-rating="4" data-order="2">
             <div class="product-card">
-              <button type="button" class="fav-btn" aria-label="Add to favorites">
-                <i class="bi bi-heart"></i>
-              </button>
+              <button type="button" class="fav-btn" aria-label="Add to favorites"><i class="bi bi-heart"></i></button>
               <div class="product-img-wrap">
                 <img class="product-img" src="assets/kettle.png" alt="Electric Kettle">
               </div>
@@ -149,18 +126,16 @@
                   </div>
                   <div class="price">$34.99</div>
                 </div>
-                <button type="button" class="btn btn-crimson add-cart">
-                  <i class="bi bi-cart3 me-1"></i>Add to Cart
-                </button>
+                <button type="button" class="btn btn-crimson add-cart"><i class="bi bi-cart3 me-1"></i>Add to Cart</button>
               </div>
             </div>
           </div>
 
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-12 col-sm-6 col-lg-3"
+               data-category="Home &amp; Living" data-name="Steam Iron"
+               data-price="39.99" data-rating="4" data-order="3">
             <div class="product-card">
-              <button type="button" class="fav-btn" aria-label="Add to favorites">
-                <i class="bi bi-heart"></i>
-              </button>
+              <button type="button" class="fav-btn" aria-label="Add to favorites"><i class="bi bi-heart"></i></button>
               <div class="product-img-wrap">
                 <img class="product-img" src="assets/iron.jpg" alt="Steam Iron">
               </div>
@@ -172,18 +147,16 @@
                   </div>
                   <div class="price">$39.99</div>
                 </div>
-                <button type="button" class="btn btn-crimson add-cart">
-                  <i class="bi bi-cart3 me-1"></i>Add to Cart
-                </button>
+                <button type="button" class="btn btn-crimson add-cart"><i class="bi bi-cart3 me-1"></i>Add to Cart</button>
               </div>
             </div>
           </div>
 
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-12 col-sm-6 col-lg-3"
+               data-category="Home &amp; Living" data-name="Throw Pillow"
+               data-price="19.99" data-rating="5" data-order="4">
             <div class="product-card">
-              <button type="button" class="fav-btn" aria-label="Add to favorites">
-                <i class="bi bi-heart"></i>
-              </button>
+              <button type="button" class="fav-btn" aria-label="Add to favorites"><i class="bi bi-heart"></i></button>
               <div class="product-img-wrap">
                 <img class="product-img" src="assets/pillow.jpg" alt="Throw Pillow">
               </div>
@@ -195,13 +168,102 @@
                   </div>
                   <div class="price">$19.99</div>
                 </div>
-                <button type="button" class="btn btn-crimson add-cart">
-                  <i class="bi bi-cart3 me-1"></i>Add to Cart
-                </button>
+                <button type="button" class="btn btn-crimson add-cart"><i class="bi bi-cart3 me-1"></i>Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3"
+               data-category="Home &amp; Living" data-name="Lamp Stand"
+               data-price="44.99" data-rating="4" data-order="5">
+            <div class="product-card">
+              <button type="button" class="fav-btn" aria-label="Add to favorites"><i class="bi bi-heart"></i></button>
+              <div class="product-img-wrap">
+                <img class="product-img" src="assets/lampstand.jpg" alt="Lamp Stand">
+              </div>
+              <div class="d-flex justify-content-between align-items-end gap-2">
+                <div class="min-w-0">
+                  <div class="fw-semibold text-truncate">Lamp Stand</div>
+                  <div class="stars mb-1">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                  </div>
+                  <div class="price">$44.99</div>
+                </div>
+                <button type="button" class="btn btn-crimson add-cart"><i class="bi bi-cart3 me-1"></i>Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3"
+               data-category="Accessories" data-name="Football"
+               data-price="24.99" data-rating="5" data-order="6">
+            <div class="product-card">
+              <button type="button" class="fav-btn" aria-label="Add to favorites"><i class="bi bi-heart"></i></button>
+              <div class="product-img-wrap">
+                <img class="product-img" src="assets/football.jpg" alt="Football">
+              </div>
+              <div class="d-flex justify-content-between align-items-end gap-2">
+                <div class="min-w-0">
+                  <div class="fw-semibold text-truncate">Football</div>
+                  <div class="stars mb-1">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                  <div class="price">$24.99</div>
+                </div>
+                <button type="button" class="btn btn-crimson add-cart"><i class="bi bi-cart3 me-1"></i>Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3"
+               data-category="Home &amp; Living" data-name="Shoe Rack"
+               data-price="49.99" data-rating="4" data-order="7">
+            <div class="product-card">
+              <button type="button" class="fav-btn" aria-label="Add to favorites"><i class="bi bi-heart"></i></button>
+              <div class="product-img-wrap">
+                <img class="product-img" src="assets/shoe-rack.jpg" alt="Shoe Rack">
+              </div>
+              <div class="d-flex justify-content-between align-items-end gap-2">
+                <div class="min-w-0">
+                  <div class="fw-semibold text-truncate">Shoe Rack</div>
+                  <div class="stars mb-1">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                  </div>
+                  <div class="price">$49.99</div>
+                </div>
+                <button type="button" class="btn btn-crimson add-cart"><i class="bi bi-cart3 me-1"></i>Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3"
+               data-category="Other" data-name="Campus Pick"
+               data-price="29.99" data-rating="4" data-order="8">
+            <div class="product-card">
+              <button type="button" class="fav-btn" aria-label="Add to favorites"><i class="bi bi-heart"></i></button>
+              <div class="product-img-wrap">
+                <img class="product-img" src="assets/campus-pick.png" alt="Campus Pick">
+              </div>
+              <div class="d-flex justify-content-between align-items-end gap-2">
+                <div class="min-w-0">
+                  <div class="fw-semibold text-truncate">Campus Pick</div>
+                  <div class="stars mb-1">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                  </div>
+                  <div class="price">$29.99</div>
+                </div>
+                <button type="button" class="btn btn-crimson add-cart"><i class="bi bi-cart3 me-1"></i>Add to Cart</button>
               </div>
             </div>
           </div>
         </div>
+
+        <div class="text-center py-5" id="catalogue-no-match" hidden>
+          <i class="bi bi-search display-5 text-secondary"></i>
+          <p class="mt-3 cm-sub">No items match your filters.</p>
+          <button type="button" class="btn btn-outline-crimson" id="catalogue-clear">Clear filters</button>
+        </div>
+
       </div>
     </section>
   </main>
@@ -229,6 +291,81 @@
         btn.classList.add("pop");
       });
     });
+
+    (() => {
+      const grid = document.getElementById("catalogue-grid");
+      if (!grid) return;
+
+      const items = Array.from(grid.children);
+      const pills = Array.from(document.querySelectorAll("#category-pills .cat-pill"));
+      const allPill = pills.find((p) => p.dataset.category === "all");
+      const search = document.getElementById("catalogue-search");
+      const sort = document.getElementById("catalogue-sort");
+      const count = document.getElementById("catalogue-count");
+      const noMatch = document.getElementById("catalogue-no-match");
+      const selected = new Set();
+
+      function setPressed(pill, on) {
+        pill.classList.toggle("active", on);
+        pill.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+
+      function render() {
+        const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+        let shown = 0;
+
+        items.forEach((item) => {
+          const inCategory = selected.size === 0 || selected.has(item.dataset.category);
+          const text = `${item.dataset.name} ${item.dataset.category}`.toLowerCase();
+          const matches = words.every((w) => text.includes(w));
+          item.hidden = !(inCategory && matches);
+          if (!item.hidden) shown++;
+        });
+
+        count.textContent = `Showing ${shown} of ${items.length} items`;
+        noMatch.hidden = shown > 0;
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const cat = pill.dataset.category;
+          if (cat === "all") {
+            selected.clear();
+          } else if (selected.has(cat)) {
+            selected.delete(cat);
+          } else {
+            selected.add(cat);
+          }
+          pills.forEach((p) =>
+            setPressed(p, p === allPill ? selected.size === 0 : selected.has(p.dataset.category))
+          );
+          render();
+        });
+      });
+
+      search.addEventListener("input", render);
+      document.getElementById("catalogue-search-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        render();
+      });
+
+      sort.addEventListener("change", () => {
+        const by = {
+          featured: (a, b) => a.dataset.order - b.dataset.order,
+          "price-asc": (a, b) => a.dataset.price - b.dataset.price,
+          "price-desc": (a, b) => b.dataset.price - a.dataset.price,
+          rating: (a, b) => b.dataset.rating - a.dataset.rating || a.dataset.order - b.dataset.order,
+        }[sort.value];
+        items.slice().sort(by).forEach((item) => grid.appendChild(item));
+      });
+
+      document.getElementById("catalogue-clear").addEventListener("click", () => {
+        search.value = "";
+        allPill.click();
+      });
+
+      render();
+    })();
   </script>
 </body>
 </html>
